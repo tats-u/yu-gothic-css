@@ -12,6 +12,7 @@ export default defineConfig({
       options: {
         package: "@fontsource-variable/inter",
       },
+      fallbacks: [],
     },
     {
       name: "Roboto",
@@ -20,6 +21,7 @@ export default defineConfig({
       options: {
         package: "@fontsource-variable/roboto",
       },
-    }
+      fallbacks: [],
+    },
   ],
 });
