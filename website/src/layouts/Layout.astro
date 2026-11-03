@@ -28,6 +28,7 @@ const { lang = "ja", title } =
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <Font cssVariable="--font-inter" />
+    <Font cssVariable="--font-roboto" />
     <style is:global>
       :root {
         --ja-font: "Yu Gothic Weight Fixed", YuGothic;
@@ -62,6 +63,10 @@ const { lang = "ja", title } =
 
       .inter {
         --en-font: Inter Variable, var(--font-inter);
+      }
+
+      .roboto {
+        --en-font: Roboto, var(--font-roboto);
       }
 
       .w-300 {

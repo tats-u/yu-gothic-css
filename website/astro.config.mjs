@@ -13,5 +13,13 @@ export default defineConfig({
         package: "@fontsource-variable/inter",
       },
     },
+    {
+      name: "Roboto",
+      cssVariable: "--font-roboto",
+      provider: fontProviders.npm({ remote: false }),
+      options: {
+        package: "@fontsource-variable/roboto",
+      },
+    }
   ],
 });

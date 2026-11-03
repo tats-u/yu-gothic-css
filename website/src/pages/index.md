@@ -106,10 +106,12 @@ Windows版に限りませんが、游ゴシック（游ゴシック体）は、`
 - <span class="noto w-300">Noto Sans JP Light—ABCxyz123あいう漢字</span>
 - <span class="segoe w-350">Segoe UI Semilight—ABCxyz123</span>
 - <span class="inter w-300">Inter Variable Light—ABCxyz123</span>
+- <span class="roboto w-300">Roboto Light—ABCxyz123</span>
 - <span class="yu-medium">游ゴシック（Medium）—ABCxyz123あいう漢字</span>
 - <span class="noto w-350">Noto Sans JP DemiLight—ABCxyz123あいう漢字</span>
 - <span class="segoe">Segoe UI—ABCxyz123</span>
 - <span class="inter">Inter Variable Regular—ABCxyz123</span>
+- <span class="roboto">Roboto Regular—ABCxyz123</span>
 
 [Chromium系ブラウザでは、過去にフォントの線が過剰に細く表示されるというバグが存在していました。](https://developer.chrome.com/blog/better-text-rendering-in-chromium-based-browsers-on-windows)上述の游ゴシックの特性とのダブルパンチにより、Webサイト上における游ゴシックの世間での評価は地に落ち、メイリオやNoto Sans JPの影に隠れることになりました。
 
