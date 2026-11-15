@@ -29,6 +29,7 @@ const { lang = "ja", title } =
     <title>{title}</title>
     <Font cssVariable="--font-inter" />
     <Font cssVariable="--font-roboto" />
+    <Font cssVariable="--font-noto" />
     <style is:global>
       :root {
         --ja-font: "Yu Gothic Weight Fixed", YuGothic;
@@ -41,7 +42,7 @@ const { lang = "ja", title } =
         &:has(#font-selector [name="font"][value="noto-sans-jp"]:checked) {
           --ja-font:
             "Noto Sans JP", "Noto Sans CJK", "Noto Sans CJK JP",
-            "Source Han Sans VF", "Source Han Sans JP VF";
+            "Source Han Sans VF", "Source Han Sans JP VF", var(--font-noto);
         }
 
         &:has(#font-options [name="palt"][value="headings"]:checked) :is(h1, h2, h3, h4, h5, h6), &:has(#font-options [name="palt"][value="all"]:checked) {
@@ -93,7 +94,7 @@ const { lang = "ja", title } =
           Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
         }
 
-        &:is(.segoe, .inter), :is(.segoe, inter) & {
+        &:is(.segoe, .inter, .roboto), :is(.segoe, .inter, .roboto) & {
           font-family: var(--en-font), -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", Roboto, Oxygen-Sans,
           Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
         }
@@ -122,7 +123,7 @@ const { lang = "ja", title } =
 
       .noto {
         --ja-font: "Noto Sans JP", "Noto Sans CJK", "Noto Sans CJK JP",
-            "Source Han Sans VF", "Source Han Sans JP VF";
+            "Source Han Sans VF", "Source Han Sans JP VF", var(--font-noto);
       }
 
       .meiryo {
@@ -134,7 +135,7 @@ const { lang = "ja", title } =
         text-autospace: normal;
       }
 
-      .segoe, .inter {
+      .segoe, .inter, .roboto {
         font-family: var(--en-font), sans-serif;
       }
 

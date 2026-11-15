@@ -103,6 +103,17 @@ Not limited to the Windows version, Yu Gothic is actually thinner compared to ot
 
 For example, Yu Gothic Regular is thinner than the Regular of other common fonts (e.g. Segoe UI, Inter, and Noto Sans JP) and is only about the thickness of SemiLight (Segoe UI) or Light (most of the rest). To match the thickness of Regular in other fonts, you need to use Yu Gothic Medium.
 
+- <span class="yu-regular">Yu Gothic (<span lang="ja">游ゴシック</span>) Regular—ABCxyz123<span lang="ja">あいう漢字</span></span>
+- <span class="noto w-300">Noto Sans JP Light—ABCxyz123<span lang="ja">あいう漢字</span></span>
+- <span class="segoe w-350">Segoe UI Semilight—ABCxyz123</span>
+- <span class="inter w-300">Inter Variable Light—ABCxyz123</span>
+- <span class="roboto w-300">Roboto Light—ABCxyz123</span>
+- <span class="yu-medium">Yu Gothic (<span lang="ja">游ゴシック</span>) Medium—ABCxyz123<span lang="ja">あいう漢字</span></span>
+- <span class="noto w-350">Noto Sans JP DemiLight—ABCxyz123<span lang="ja">あいう漢字</span></span>
+- <span class="segoe">Segoe UI—ABCxyz123</span>
+- <span class="inter">Inter Variable Regular—ABCxyz123</span>
+- <span class="roboto">Roboto Regular—ABCxyz123</span>
+
 Also, this is not limited to Yu Gothic, but the Bold weight included in Japanese fonts other than Noto Sans JP (Source Han Sans) and Meiryo is only about the thickness of SemiBold for Latin fonts like Segoe UI and Inter. Therefore, Yu Gothic lacks a bit of contrast between bold and regular compared to Noto Sans and Meiryo.
 
   </dd>
@@ -115,6 +126,7 @@ The Windows version of Yu Gothic Medium does not have a separate weight that cor
 
 - **<span class="yu" lang="ja">これは游ゴシックの太字です。下よりも太く、太字でない箇所との間にメリハリが付きます。（<span lang="en">This is Yu Gothic bold. It is bolder than the text below, creating a clear contrast with the non-bold parts.</span>）</span>**
 - <span class="yu-medium" lang="ja">**これは游ゴシック Mediumを無理やり太字化したものです。上の本物の太字と比べて太さが足りません。（This is Yu Gothic Medium forcefully made bold. Compared to the real bold text above, it is not thick enough.）**</span>
+- <span class="noto" lang="ja">**これはNoto Sans JPの太字です。游ゴシックの太字よりも太く、太字でない箇所との間にメリハリが付きます。（This is Noto Sans JP bold. It is bolder than Yu Gothic bold, creating a clear contrast with the non-bold parts.）**</span>
 - **For your reference, this is bold in the default Latin font. It is even bolder than the Yu Gothic one and as bold as and is nearly the same as <span class="noto">Noto Sans JP</span> and <span class="meiryo">Meiryo</span>.**
 
 If you want to use both Yu Gothic Medium and Bold together in Office, you need to take the very cumbersome step of changing the part you want to bold to regular Yu Gothic (Regular) and then pressing the bold button.
