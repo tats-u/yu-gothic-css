@@ -30,10 +30,25 @@
       "types": "./index.d.ts",
       "default": "./index.css"
     },
+    "./horizontal": {
+      "types": "./index.d.ts",
+      "default": "./horizontal.css"
+    },
+    "./ui-prose": {
+      "types": "./index.d.ts",
+      "default": "./ui-prose.css"
+    },
+    "./ui-prose-horizontal": {
+      "types": "./index.d.ts",
+      "default": "./ui-prose-horizontal.css"
+    },
     "./package.json": "./package.json"
   },
   "files": [
     "index.css",
+    "horizontal.css",
+    "ui-prose.css",
+    "ui-prose-horizontal.css",
     "index.d.ts"
   ],
   "publishConfig": {

@@ -41,7 +41,7 @@ This defines the virtual font name "Yu Gothic Weight Fixed", so by specifying it
 }
 ```
 
-If you want to use CSS variables, define them as follows.
+To control fonts for each language using CSS variables, define them as follows.
 
 ```css
 /* If you don't include [lang], the font won't switch correctly on pages with multiple languages */
@@ -52,15 +52,55 @@ If you want to use CSS variables, define them as follows.
 [lang|=ja i] {
   --lang-specific-font-family: Hiragino Sans, Noto Sans CJK, Noto Sans CJK JP, Noto Sans JP, Yu Gothic Weight Fixed, Meiryo;
 }
+
+/* Detailed Chinese font stacks are omitted because they would be quite complex. */
+
+[lang|=ko i] {
+  --lang-specific-font-family: Apple SD Gothic Neo, Noto Sans CJK, Noto Sans CJK KR, Noto Sans KR, Malgun Gothic;
+}
 ```
 
-Of course, you can place "Yu Gothic Weight Fixed" before Noto Sans CJK and Noto Sans JP if you prefer Yu Gothic to Noto Sans CJK:
+If you prefer a dedicated Latin font such as Segoe UI for Western text, define the font stack as follows.
+
+```css
+:root, [lang] {
+  --latin-font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  font-family: var(--latin-font-family, ""), var(--lang-specific-font-family, ""), -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+[lang|=ja i] {
+  --lang-specific-font-family: Hiragino Sans, Noto Sans CJK, Noto Sans CJK JP, Noto Sans JP, Yu Gothic Weight Fixed, Meiryo;
+}
+```
+
+Of course, you can place "Yu Gothic Weight Fixed" before Noto Sans CJK and Noto Sans JP if you prefer Yu Gothic to Noto Sans CJK. The selectors `[lang|=ja i]` and `[lang]:where(:lang(ja))` below match the same elements; choose whichever you prefer.
 
 ```css
 [lang]:where(:lang(ja)) {
   --lang-specific-font-family: Hiragino Sans, Yu Gothic Weight Fixed, Noto Sans CJK, Noto Sans CJK JP, Noto Sans JP, Meiryo;
 }
 ```
+
+To also prioritize Yu Gothic on macOS whenever it is available, define the font stack as follows.
+
+```css
+[lang]:where(:lang(ja)) {
+  --lang-specific-font-family: YuGothic, Yu Gothic Weight Fixed, Hiragino Sans, Noto Sans CJK, Noto Sans CJK JP, Noto Sans JP, Meiryo;
+}
+```
+
+Yu Gothic on macOS only has Medium and Bold weights, so it does not need the adjustments provided by this package.
+
+### Derived virtual fonts
+
+In addition to "Yu Gothic Weight Fixed", several other virtual fonts are available. However, if you want to import them, you need to import a different CSS file.
+
+| Virtual Font Name | `import` Destination | File Path on CDN | Description |
+| --- | --- | --- | --- |
+| Yu Gothic Weight Fixed Horizontal | `yu-gothic-css/horizontal` | `/horizontal.css` | Enables horizontal Kana by default. If you want to specify `font-variant-east-asian: ruby;` for ruby text, it will not use ruby-specific Kana. Therefore, please switch to the standard version or disable it with `font-feature-settings: "hkna" 0;`. If you want to enable this horizontal kana on fonts other than the Windows version of Yu Gothic (especially Hiragino Sans or the macOS version of Yu Gothic), please use the standard version and specify `font-feature-settings: "hkna";` yourself. |
+| Yu Gothic UI Prose | `yu-gothic-css/ui-prose` | `/ui-prose.css` | Uses Yu Gothic UI for Latin characters and Yu Gothic for Japanese characters. Yu Gothic's standard-width kana and Japanese punctuation make longer UI text easier to read. The variant can also reduce differences in kana widths across operating systems, including in short labels. Segoe UI is used for `\` and `Ω`. As this is an experimental version, minor specifications may change with version updates. |
+| Yu Gothic UI Prose Horizontal | `yu-gothic-css/ui-prose-horizontal` | `/ui-prose-horizontal.css` | Replaces the Kana glyphs in the Yu Gothic UI Prose variant with horizontal ones. For ruby text, please take similar measures as with Yu Gothic Weight Fixed Horizontal. |
+
 
 ## Sample pages
 

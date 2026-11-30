@@ -40,7 +40,7 @@ import "yu-gothic-css";
 }
 ```
 
-CSS変数を使う場合は、以下のように定義します。
+CSS変数を使って言語ごとのフォントを制御する場合は、以下のように定義します。
 
 ```css
 /* [lang]を入れないと、複数言語混在ページで正しくフォントが切り替わらない */
@@ -51,15 +51,55 @@ CSS変数を使う場合は、以下のように定義します。
 [lang|=ja i] {
   --lang-specific-font-family: Hiragino Sans, Noto Sans CJK, Noto Sans CJK JP, Noto Sans JP, Yu Gothic Weight Fixed, Meiryo;
 }
+
+/* 中国語での厳密な指定はかなり煩雑になるので省略 */
+
+[lang|=ko i] {
+  --lang-specific-font-family: Apple SD Gothic Neo, Noto Sans CJK, Noto Sans CJK KR, Noto Sans KR, Malgun Gothic;
+}
 ```
 
-もちろん、Noto Sans CJKよりも游ゴシックの方がお好みというのであれば、Yu Gothic Weight FixをNoto Sans CJKやNoto Sans JPよりも前に置いて構いません。
+欧文は専門のフォント（Segoe UIなど）を使いたいというのであれば、以下のように定義します。
+
+```css
+:root, [lang] {
+  --latin-font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  font-family: var(--latin-font-family, ""), var(--lang-specific-font-family, ""), -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+[lang|=ja i] {
+  --lang-specific-font-family: Hiragino Sans, Noto Sans CJK, Noto Sans CJK JP, Noto Sans JP, Yu Gothic Weight Fixed, Meiryo;
+}
+```
+
+もちろん、Noto Sans CJKよりも游ゴシックの方がお好みというのであれば、Yu Gothic Weight FixedをNoto Sans CJKやNoto Sans JPよりも前に置いて構いません。（以下の`[lang|=ja i]`と`[lang]:where(:lang(ja))`は同じ意味です。お好みで選んでください）
 
 ```css
 [lang]:where(:lang(ja)) {
   --lang-specific-font-family: Hiragino Sans, Yu Gothic Weight Fixed, Noto Sans CJK, Noto Sans CJK JP, Noto Sans JP, Meiryo;
 }
 ```
+
+macOSでも游ゴシック体が使えるのであれば最優先で使いたいのであれば、以下のように定義します。
+
+```css
+[lang]:where(:lang(ja)) {
+  --lang-specific-font-family: YuGothic, Yu Gothic Weight Fixed, Hiragino Sans, Noto Sans CJK, Noto Sans CJK JP, Noto Sans JP, Meiryo;
+}
+```
+
+なお、macOSの游ゴシック体にはMediumとBoldしかないので、本パッケージのような細工は不要です。
+
+### 派生仮想フォント
+
+「Yu Gothic Weight Fixed」の他にも、いくつかの仮想フォントを用意しています。ただし、これらをインポートする場合は、別のCSSファイルをインポートする必要があります。
+
+| 仮想フォント名 | `import`先 | CDNでのファイルパス | 説明 |
+| --- | --- | --- | --- |
+| Yu Gothic Weight Fixed Horizontal | `yu-gothic-css/horizontal` | `/horizontal.css` | 横組み用仮名をデフォルトで有効化します。ルビで`font-variant-east-asian: ruby;`を指定したい場合、ルビ専用仮名にならないので、通常版に切り替えるか、`font-feature-settings: "hkna" 0;`で無効化してください。Windows版游ゴシック以外のフォント（特にヒラギノ角ゴやmacOS版游ゴシック体）でもこの横組み用仮名を有効化したい場合、通常版を使い、ご自身で`font-feature-settings: "hkna";`を指定してください。 |
+| Yu Gothic UI Prose | `yu-gothic-css/ui-prose` | `/ui-prose.css` | 欧文はYu Gothic UI、和文は游ゴシックを使います。標準幅の仮名や和文約物を使うため、UI内の長めの説明文や段落が読みやすくなります。他のOSとの仮名幅の差を抑えたい場合は、短いラベルにも使えます。`\`と`Ω`はSegoe UIを利用しています。試験版のため、バージョンアップにより細かい仕様が変わる場合があります。 |
+| Yu Gothic UI Prose Horizontal | `yu-gothic-css/ui-prose-horizontal` | `/ui-prose-horizontal.css` | 上のYu Gothic UI Proseに対し、游ゴシック部分の仮名を横組み用に置き換えたものです。ルビではYu Gothic Weight Fixed Horizontal同様の措置を取ってください。 |
+
 
 ## サンプルページ
 
