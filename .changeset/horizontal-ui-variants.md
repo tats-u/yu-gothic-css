@@ -1,6 +1,6 @@
 ---
-
-## "yu-gothic-css": minor
+"yu-gothic-css": minor
+---
 
 Adds three virtual fonts. To use one, import the corresponding CSS and specify the virtual font name in `font-family`.
 

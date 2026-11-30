@@ -23,6 +23,11 @@
       "quoteStyle": "double"
     }
   },
+  "markdown": {
+    "parser": {
+      "frontmatter": true
+    }
+  },
   "assist": {
     "enabled": true,
     "actions": {

@@ -1,5 +1,4 @@
 ---
-
 layout: "../layouts/Layout.astro"
 title: "游ゴシック用CSS（CSS for Yu Gothic）"
 ---
