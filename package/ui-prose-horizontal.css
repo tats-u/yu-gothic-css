@@ -60,29 +60,35 @@
     U+0000-201F, U+2022-2025, U+2027-2115, U+2117-2328, U+232B-2E7F;
 }
 
-/* Override Yu Gothic UI's yen-shaped backslash and full-width omega. */
+/*
+ * Replace Yu Gothic UI's yen-shaped U+005C with the Segoe UI backslash
+ * for consistent display across operating systems.
+ */
 @font-face {
   font-family: "Yu Gothic UI Prose Horizontal";
   font-weight: 200;
   src: local("Segoe UI Light");
-  unicode-range: U+005C, U+03A9;
+  unicode-range: U+005C;
 }
 
 @font-face {
   font-family: "Yu Gothic UI Prose Horizontal";
   font-weight: 300;
   src: local("Segoe UI Semilight");
-  unicode-range: U+005C, U+03A9;
+  unicode-range: U+005C;
 }
 
 @font-face {
   font-family: "Yu Gothic UI Prose Horizontal";
   font-weight: 400;
   src: local("Segoe UI");
-  unicode-range: U+005C, U+03A9;
+  unicode-range: U+005C;
 }
 
-/* Yu Gothic UI Bold's Western glyphs match Segoe UI Semibold. */
+/*
+ * Yu Gothic UI Bold's Ω has the same shape as Cyrillic и.
+ * Segoe UI Semibold supplies the correct Ω at a matching weight.
+ */
 @font-face {
   font-family: "Yu Gothic UI Prose Horizontal";
   font-weight: 600;

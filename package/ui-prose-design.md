@@ -31,6 +31,16 @@ The standard and Horizontal variants use Yu Gothic UI for Western scripts and sy
 - U+2122 trademark sign matches the Latin letters and has no
   Japanese-specific form.
 
+### Segoe UI
+
+- Yu Gothic UI renders U+005C backslash as a yen sign. Segoe UI supplies
+  the backslash glyph at every weight so it looks consistent across
+  operating systems.
+- U+03A9 capital omega (Ω) uses Segoe UI Semibold for the bold face (600)
+  because the Yu Gothic UI Bold glyph has the same outline as Cyrillic
+  lowercase i (U+0438, и). Yu Gothic UI has the correct Ω glyph at
+  weights 200, 300, and 400.
+
 ## Shared default glyphs
 
 In U+2000–U+2E7F (Yu Gothic Medium and Yu Gothic UI Regular, YuGothM.ttc v1.95),
