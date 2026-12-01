@@ -1,0 +1,71 @@
+/* Use the same Japanese faces and weight mapping as Yu Gothic Weight Fixed. */
+@font-face {
+  font-family: "Yu Gothic UI Prose Yen";
+  font-weight: 200;
+  src: local("Yu Gothic Light");
+}
+
+@font-face {
+  font-family: "Yu Gothic UI Prose Yen";
+  font-weight: 300;
+  src: local("Yu Gothic Regular");
+}
+
+@font-face {
+  font-family: "Yu Gothic UI Prose Yen";
+  font-weight: 400;
+  src: local("Yu Gothic Medium");
+}
+
+@font-face {
+  font-family: "Yu Gothic UI Prose Yen";
+  font-weight: 600;
+  src: local("Yu Gothic Bold");
+}
+
+/*
+ * Use Yu Gothic UI for Western scripts and symbols before the CJK blocks.
+ * See ui-prose-design.md for the symbol assignments and glyph coverage.
+ */
+@font-face {
+  font-family: "Yu Gothic UI Prose Yen";
+  font-weight: 200;
+  src: local("Yu Gothic UI Light");
+  unicode-range:
+    U+0000-201F, U+2022-2025, U+2027-2115, U+2117-2328, U+232B-2E7F;
+}
+
+@font-face {
+  font-family: "Yu Gothic UI Prose Yen";
+  font-weight: 300;
+  src: local("Yu Gothic UI Semilight");
+  unicode-range:
+    U+0000-201F, U+2022-2025, U+2027-2115, U+2117-2328, U+232B-2E7F;
+}
+
+@font-face {
+  font-family: "Yu Gothic UI Prose Yen";
+  font-weight: 400;
+  src: local("Yu Gothic UI Regular");
+  unicode-range:
+    U+0000-201F, U+2022-2025, U+2027-2115, U+2117-2328, U+232B-2E7F;
+}
+
+@font-face {
+  font-family: "Yu Gothic UI Prose Yen";
+  font-weight: 600;
+  src: local("Yu Gothic UI Bold");
+  unicode-range:
+    U+0000-201F, U+2022-2025, U+2027-2115, U+2117-2328, U+232B-2E7F;
+}
+
+/*
+ * Yu Gothic UI Bold's Ω has the same shape as Cyrillic и.
+ * Segoe UI Semibold supplies the correct Ω at a matching weight.
+ */
+@font-face {
+  font-family: "Yu Gothic UI Prose Yen";
+  font-weight: 600;
+  src: local("Segoe UI Semibold");
+  unicode-range: U+03A9;
+}

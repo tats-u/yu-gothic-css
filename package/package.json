@@ -42,6 +42,14 @@
       "types": "./index.d.ts",
       "default": "./ui-prose-horizontal.css"
     },
+    "./ui-prose-yen": {
+      "types": "./index.d.ts",
+      "default": "./ui-prose-yen.css"
+    },
+    "./ui-prose-yen-horizontal": {
+      "types": "./index.d.ts",
+      "default": "./ui-prose-yen-horizontal.css"
+    },
     "./package.json": "./package.json"
   },
   "files": [
@@ -49,6 +57,8 @@
     "horizontal.css",
     "ui-prose.css",
     "ui-prose-horizontal.css",
+    "ui-prose-yen.css",
+    "ui-prose-yen-horizontal.css",
     "index.d.ts"
   ],
   "publishConfig": {

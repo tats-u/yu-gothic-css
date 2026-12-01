@@ -1,6 +1,6 @@
 # Yu Gothic UI Prose design notes
 
-The standard and Horizontal variants use Yu Gothic UI for Western scripts and symbols before the CJK blocks.
+All Prose variants use Yu Gothic UI for Western scripts and symbols before the CJK blocks.
 
 ## Symbol assignments
 
@@ -18,7 +18,7 @@ The standard and Horizontal variants use Yu Gothic UI for Western scripts and sy
 - U+2013 en dash is uncommon in Japanese, where ～ (U+301C/FF5E) is the usual range mark.
 - U+2014 em dash uses the Western form by default. Enable fwid for the
   Japanese form, which matches U+2015. Both faces share the U+2015 glyph shape.
-- U+2018–U+201F quotation marks use Yu Gothic UI in both variants to match
+- U+2018–U+201F quotation marks use Yu Gothic UI in all variants to match
   the Latin letters and digits. Yu Gothic Medium and Yu Gothic UI Regular
   produce the same glyphs with `fwid`. Yu Gothic Medium can also
   halve the outer spacing with `halt`, but the current `text-spacing-trim`
@@ -33,8 +33,9 @@ The standard and Horizontal variants use Yu Gothic UI for Western scripts and sy
 
 ### Segoe UI
 
-- Yu Gothic UI renders U+005C backslash as a yen sign. Segoe UI supplies
-  the backslash glyph at every weight so it looks consistent across
+- Yu Gothic UI renders U+005C backslash as a yen sign. The Yen variants
+  keep this glyph at every weight. In the standard and Horizontal variants,
+  Segoe UI supplies the backslash glyph for consistent display across
   operating systems.
 - U+03A9 capital omega (Ω) uses Segoe UI Semibold for the bold face (600)
   because the Yu Gothic UI Bold glyph has the same outline as Cyrillic
