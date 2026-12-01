@@ -1,5 +1,15 @@
 # yu-gothic-css
 
+## 1.2.0
+
+### Minor Changes
+
+- [`4f80bb7`](https://github.com/tats-u/yu-gothic-css/commit/4f80bb72b265a401a3296da5abd7ac535bb80479) Thanks [@tats-u](https://github.com/tats-u)! - Add Yu Gothic UI Prose Yen and Yu Gothic UI Prose Yen Horizontal, which display U+005C (`\`) with the original Yu Gothic UI yen-sign glyph.
+
+### Patch Changes
+
+- [`56c5604`](https://github.com/tats-u/yu-gothic-css/commit/56c5604a49eb06f1229fe628d0ed2f122b422eb8) Thanks [@tats-u](https://github.com/tats-u)! - Use the Yu Gothic UI glyph for Ω at non-bold weights in Yu Gothic UI Prose and Yu Gothic UI Prose Horizontal.
+
 ## 1.1.0
 
 ### Minor Changes
