@@ -8,7 +8,7 @@
 
 ## What is this?
 
-This CSS defines a dedicated virtual font name "Yu Gothic Weight Fixed" to display the Windows version of Yu Gothic on websites with almost the same appropriate weight as other fonts. By importing this CSS and specifying "Yu Gothic Weight Fixed" in `font-family`, you can display Yu Gothic with almost the same weight as other fonts.
+This CSS defines a dedicated virtual font name "Yu Gothic Reweighted" to display the Windows version of Yu Gothic on websites with almost the same appropriate weight as other fonts. By importing this CSS and specifying "Yu Gothic Reweighted" in `font-family`, you can display Yu Gothic with almost the same weight as other fonts.
 
 ## How to use
 
@@ -30,7 +30,7 @@ Alternatively, you can directly load it from a public CDN such as jsDelivr by ad
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/yu-gothic-css/index.css">
 ```
 
-This defines the virtual font name "Yu Gothic Weight Fixed", so by specifying it in `font-family`, you can display Yu Gothic with almost the same weight as other fonts.
+This defines the virtual font name "Yu Gothic Reweighted", so by specifying it in `font-family`, you can display Yu Gothic with almost the same weight as other fonts.
 
 ```css
 /* Or [lang]:where(:lang(ja)) */
@@ -40,7 +40,7 @@ This defines the virtual font name "Yu Gothic Weight Fixed", so by specifying it
     Noto Sans CJK,
     Noto Sans CJK JP,
     Noto Sans JP,
-    Yu Gothic Weight Fixed,
+    Yu Gothic Reweighted,
     Meiryo,
     sans-serif;
 }
@@ -60,7 +60,7 @@ To control fonts for each language using CSS variables, define them as follows.
 [lang|="ja" i] {
   --lang-specific-font-family:
     Hiragino Sans, Noto Sans CJK, Noto Sans CJK JP, Noto Sans JP,
-    Yu Gothic Weight Fixed, Meiryo;
+    Yu Gothic Reweighted, Meiryo;
 }
 
 /* Detailed Chinese font stacks are omitted because they would be quite complex. */
@@ -86,16 +86,16 @@ If you prefer a dedicated Latin font such as Segoe UI for Western text, define t
 [lang|="ja" i] {
   --lang-specific-font-family:
     Hiragino Sans, Noto Sans CJK, Noto Sans CJK JP, Noto Sans JP,
-    Yu Gothic Weight Fixed, Meiryo;
+    Yu Gothic Reweighted, Meiryo;
 }
 ```
 
-Of course, you can place "Yu Gothic Weight Fixed" before Noto Sans CJK and Noto Sans JP if you prefer Yu Gothic to Noto Sans CJK. The selectors `[lang|=ja i]` and `[lang]:where(:lang(ja))` below match the same elements; choose whichever you prefer.
+Of course, you can place "Yu Gothic Reweighted" before Noto Sans CJK and Noto Sans JP if you prefer Yu Gothic to Noto Sans CJK. The selectors `[lang|=ja i]` and `[lang]:where(:lang(ja))` below match the same elements; choose whichever you prefer.
 
 ```css
 [lang]:where(:lang(ja)) {
   --lang-specific-font-family:
-    Hiragino Sans, Yu Gothic Weight Fixed, Noto Sans CJK, Noto Sans CJK JP,
+    Hiragino Sans, Yu Gothic Reweighted, Noto Sans CJK, Noto Sans CJK JP,
     Noto Sans JP, Meiryo;
 }
 ```
@@ -105,7 +105,7 @@ To also prioritize Yu Gothic on macOS whenever it is available, define the font 
 ```css
 [lang]:where(:lang(ja)) {
   --lang-specific-font-family:
-    YuGothic, Yu Gothic Weight Fixed, Hiragino Sans, Noto Sans CJK,
+    YuGothic, Yu Gothic Reweighted, Hiragino Sans, Noto Sans CJK,
     Noto Sans CJK JP, Noto Sans JP, Meiryo;
 }
 ```
@@ -114,13 +114,13 @@ Yu Gothic on macOS only has Medium and Bold weights, so it does not need the adj
 
 ### Derived virtual fonts
 
-In addition to "Yu Gothic Weight Fixed", several other virtual fonts are available. However, if you want to import them, you need to import a different CSS file.
+In addition to "Yu Gothic Reweighted", several other virtual fonts are available. However, if you want to import them, you need to import a different CSS file.
 
 | Virtual Font Name                 | `import` Destination                    | File Path on CDN               | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | --------------------------------- | --------------------------------------- | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Yu Gothic Weight Fixed Horizontal | `yu-gothic-css/horizontal`              | `/horizontal.css`              | Enables horizontal Kana by default. If you want to specify `font-variant-east-asian: ruby;` for ruby text, it will not use ruby-specific Kana. Therefore, please switch to the standard version or disable it with `font-feature-settings: "hkna" 0;`. If you want to enable this horizontal kana on fonts other than the Windows version of Yu Gothic (especially Hiragino Sans or the macOS version of Yu Gothic), please use the standard version and specify `font-feature-settings: "hkna";` yourself. |
+| Yu Gothic Reweighted Horizontal   | `yu-gothic-css/horizontal`              | `/horizontal.css`              | Enables horizontal Kana by default. If you want to specify `font-variant-east-asian: ruby;` for ruby text, it will not use ruby-specific Kana. Therefore, please switch to the standard version or disable it with `font-feature-settings: "hkna" 0;`. If you want to enable this horizontal kana on fonts other than the Windows version of Yu Gothic (especially Hiragino Sans or the macOS version of Yu Gothic), please use the standard version and specify `font-feature-settings: "hkna";` yourself. |
 | Yu Gothic UI Prose                | `yu-gothic-css/ui-prose`                | `/ui-prose.css`                | Uses Yu Gothic UI for Latin characters and Yu Gothic for Japanese characters. Yu Gothic's standard-width kana and Japanese punctuation make longer UI text easier to read. The variant can also reduce differences in kana widths across operating systems, including in short labels. `\` and bold `Ω` use Segoe UI. As this is an experimental version, minor specifications may change with version updates.                                                                                             |
-| Yu Gothic UI Prose Horizontal     | `yu-gothic-css/ui-prose-horizontal`     | `/ui-prose-horizontal.css`     | Replaces the Kana glyphs in the Yu Gothic UI Prose variant with horizontal ones. For ruby text, please take similar measures as with Yu Gothic Weight Fixed Horizontal.                                                                                                                                                                                                                                                                                                                                     |
+| Yu Gothic UI Prose Horizontal     | `yu-gothic-css/ui-prose-horizontal`     | `/ui-prose-horizontal.css`     | Replaces the Kana glyphs in the Yu Gothic UI Prose variant with horizontal ones. For ruby text, please take similar measures as with Yu Gothic Reweighted Horizontal.                                                                                                                                                                                                                                                                                                                                       |
 | Yu Gothic UI Prose Yen            | `yu-gothic-css/ui-prose-yen`            | `/ui-prose-yen.css`            | Keeps Yu Gothic UI's original yen-sign glyph for `\` (U+005C).                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | Yu Gothic UI Prose Yen Horizontal | `yu-gothic-css/ui-prose-yen-horizontal` | `/ui-prose-yen-horizontal.css` | Applies the same horizontal kana changes to Yu Gothic UI Prose Yen as the other Horizontal variants. The same usage notes apply.                                                                                                                                                                                                                                                                                                                                                                            |
 
