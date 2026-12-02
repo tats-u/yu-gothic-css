@@ -67,3 +67,5 @@ if (branchName === prereleaseBranch) {
 }
 
 run("pnpm", ["exec", "changeset", "version"]);
+// Temporary workaround until Changesets generates Biome-compatible changelogs.
+run("pnpm", ["exec", "biome", "format", "--write", "package/CHANGELOG.md"]);
