@@ -27,7 +27,7 @@ import "yu-gothic-css";
 Alternatively, you can directly load it from a public CDN such as jsDelivr by adding a `<link>` tag.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/yu-gothic-css/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/yu-gothic-css@2/index.css">
 ```
 
 This defines the virtual font name "Yu Gothic Reweighted", so by specifying it in `font-family`, you can display Yu Gothic with almost the same weight as other fonts.
