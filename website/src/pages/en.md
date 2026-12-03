@@ -207,3 +207,15 @@ If you want to use both Yu Gothic Medium and Bold together in Office, you need t
 3. A UAC window will appear, so exercise your system administrator privileges.
 4. Press the "Show available features" link above the search box.
 5. Enter a search term corresponding to "Japanese" in the search box, check the "Japanese Supplemental Fonts" that appears, and press the "Add" button below.
+
+To install Japanese Supplemental Fonts from PowerShell, run the following command in a terminal opened as administrator. If you have enabled [Sudo for Windows](https://learn.microsoft.com/en-us/windows/advanced-settings/sudo/), you can also run the command by prefixing it with `sudo`.
+
+```powershell
+dism.exe /Online /Add-Capability /CapabilityName:Language.Fonts.Jpan~~~und-JPAN~0.0.1.0
+```
+
+In a PowerShell session opened as administrator, you can also install the fonts with this cmdlet.
+
+```powershell
+Add-WindowsCapability -Online -Name 'Language.Fonts.Jpan~~~und-JPAN~0.0.1.0'
+```

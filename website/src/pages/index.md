@@ -207,3 +207,15 @@ Officeで游ゴシック Mediumと太字を併用したい場合、太字にし�
 3. UACウインドウが出るので、システムの管理者権限を行使します。
 4. 検索欄の上にある「使用可能な機能を表示する」のリンクを押します。
 5. 検索欄に「日本語」に相当する検索語を入力し、出てきた「日本語補助フォント」にチェックを入れ、下の「追加」ボタンを押します。
+
+PowerShellでは、管理者として開いたターミナルで次のコマンドを実行すると、日本語補助フォントをインストールできます。[Sudo for Windows](https://learn.microsoft.com/ja-jp/windows/advanced-settings/sudo/) を有効にしている場合は、コマンドの先頭に `sudo` を付けて実行することもできます。
+
+```powershell
+dism.exe /Online /Add-Capability /CapabilityName:Language.Fonts.Jpan~~~und-JPAN~0.0.1.0
+```
+
+管理者として開いた PowerShell では、次のコマンドレットでもインストールできます。
+
+```powershell
+Add-WindowsCapability -Online -Name 'Language.Fonts.Jpan~~~und-JPAN~0.0.1.0'
+```
