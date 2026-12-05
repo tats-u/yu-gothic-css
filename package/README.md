@@ -124,6 +124,37 @@ In addition to "Yu Gothic Reweighted", several other virtual fonts are available
 | Yu Gothic UI Prose Yen            | `yu-gothic-css/ui-prose-yen`            | `/ui-prose-yen.css`            | Keeps Yu Gothic UI's original yen-sign glyph for `\` (U+005C).                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | Yu Gothic UI Prose Yen Horizontal | `yu-gothic-css/ui-prose-yen-horizontal` | `/ui-prose-yen-horizontal.css` | Applies the same horizontal kana changes to Yu Gothic UI Prose Yen as the other Horizontal variants. The same usage notes apply.                                                                                                                                                                                                                                                                                                                                                                            |
 
+### Pseudo-monospace Yu Gothic
+
+These variants use Yu Gothic’s hidden half-width and full-width glyphs, which are not normally used, to make the font as close to monospace as possible.
+
+| Virtual font name | Import path          | CDN file    | Description                                                                                                                                                                                                                                                                                                                                         |
+| ----------------- | -------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Yu Gothic Mono    | `yu-gothic-css/mono` | `/mono.css` | For [East Asian Width Ambiguous](https://www.unicode.org/reports/tr11/) characters, it prefers Yu Gothic’s half-width glyphs when available. Some characters, such as `l`, `I`, `0`, and `O`, may be harder to distinguish than in BIZ UDGothic or common monospace fonts. The half-width glyph for U+005C (backslash) has the shape of a yen sign. |
+| Yu Gothic HW      | `yu-gothic-css/hw`   | `/hw.css`   | For East Asian Width Ambiguous characters with both half-width and full-width forms in Yu Gothic, HW selects the form that matches the advance in MS Gothic when a match is available. Otherwise, it uses the same glyph as Mono.                                                                                                                   |
+
+Use Yu Gothic Mono and Yu Gothic HW together with `monospace`.
+
+```ts
+import "yu-gothic-css/hw";
+```
+
+```css
+:is(pre, code):lang(ja) {
+  font-family: "Yu Gothic HW", monospace;
+  text-autospace: no-autospace;
+  text-spacing-trim: space-all;
+}
+```
+
+For Mono, import `yu-gothic-css/mono` and use `"Yu Gothic Mono", monospace`.
+
+The generator reads the installed Windows fonts Yu Gothic 1.95, MS Gothic 5.32, and BIZ UDGothic 2.02. To regenerate the stylesheets, run this command from the repository root.
+
+```powershell
+uv run --python 3.14 --with fonttools python ./scripts/generate-hw-css.py
+```
+
 ## Wait, isn't Meiryo or Noto Sans JP (alone) good enough?
 
 **In fact, these fonts are only pre-installed on Japanese versions of Windows (as you might suspect). On non-Japanese versions of Windows, the only Japanese fonts that are pre-installed are Yu Gothic and Yu Gothic UI.** Even Yu Mincho (serif version of Yu Gothic) is not included. On non-Japanese versions of Windows, when displaying Japanese pages on websites, Yu Gothic will be used, so if you also consider non-native Japanese viewers, you cannot avoid this Yu Gothic issue.

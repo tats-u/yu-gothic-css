@@ -1,10 +1,8 @@
-# Astro Starter Kit: Minimal
+# Yu Gothic CSS website
 
-```sh
-pnpm create astro@latest -- --template minimal
-```
+The Japanese and English guides document the workspace package `yu-gothic-css`. Update both pages when adding or changing a font variant. [Japanese guide](src/pages/index.md) · [English guide](src/pages/en.md)
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+The guides include usage examples for Yu Gothic Mono (`yu-gothic-css/mono`) and Yu Gothic HW (`yu-gothic-css/hw`). The shared layout loads Mono for code blocks on Japanese pages. [Shared layout](src/layouts/Layout.astro) · [Package README](../package/README.md) · [Mono and HW design notes](../package/mono-hw-design.md)
 
 ## 🚀 Project Structure
 

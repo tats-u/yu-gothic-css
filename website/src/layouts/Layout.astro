@@ -1,6 +1,7 @@
 ---
 import { Font } from "astro:assets";
 import "yu-gothic-css";
+import "yu-gothic-css/mono";
 
 type LayoutProps = {
   lang?: string;
@@ -173,6 +174,18 @@ const { lang = "ja", title } =
       pre {
         padding: 1rem;
         border-radius: 0.2rem;
+      }
+
+      html:lang(ja) pre {
+        font-family: "Yu Gothic Mono", ui-monospace, monospace;
+        font-feature-settings: normal;
+        font-variant-numeric: slashed-zero;
+        text-autospace: no-autospace;
+        text-spacing-trim: space-all;
+
+        & > code {
+          font-family: inherit;
+        }
       }
 
       .sesame_dot {

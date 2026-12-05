@@ -124,6 +124,22 @@ macOSでも游ゴシック体が使えるのであれば最優先で使いたい
 | Yu Gothic UI Prose Horizontal     | `yu-gothic-css/ui-prose-horizontal`     | `/ui-prose-horizontal.css`     | 上のYu Gothic UI Proseに対し、游ゴシック部分の仮名を横組み用に置き換えたものです。ルビではYu Gothic Reweighted Horizontal同様の措置を取ってください。                                                                                                                                                                                                                                                  |
 | Yu Gothic UI Prose Yen            | `yu-gothic-css/ui-prose-yen`            | `/ui-prose-yen.css`            | 上のYu Gothic UIの`\`をSegoe UIに置き換える修正をせずに、本来の円記号のままにしたものです。                                                                                                                                                                                                                                                                                                            |
 | Yu Gothic UI Prose Yen Horizontal | `yu-gothic-css/ui-prose-yen-horizontal` | `/ui-prose-yen-horizontal.css` | 上のYu Gothic UI Prose Yenに対し、他のHorizontal版と同様の変更を加えたものです。注意事項もそれらに準じます。                                                                                                                                                                                                                                                                                           |
+| Yu Gothic Mono                    | `yu-gothic-css/mono`                    | `/mono.css`                    | 普段は使われない隠し半角・全角グリフを活用して極力等幅フォントのように仕立てたものです。[東アジアの文字幅](https://www.unicode.org/reports/tr11/)が曖昧幅の文字は、游ゴシックに半角グリフが用意されている場合はそれらを優先します。BIZ UDゴシックや一般的な等幅フォントに比べて、`l`・`I`・`0`・`O` などは見分けにくい場合があります。U+005C（バックスラッシュ）の半角グリフは円記号の形です。         |
+| Yu Gothic HW                      | `yu-gothic-css/hw`                      | `/hw.css`                      | 曖昧幅の文字で、游ゴシックに半角・全角の両方のグリフがある場合は、ＭＳ ゴシックの送り幅に合うグリフを選びます。両方のグリフが揃わない場合や、送り幅を照合できない場合は、Mono と同じグリフを使います。                                                                                                                                                                                                 |
+
+Yu Gothic Mono・Yu Gothic HWは、`monospace`と合わせてご利用ください。
+
+```ts
+import "yu-gothic-css/hw";
+```
+
+```css
+:is(pre, code):lang(ja) {
+  font-family: "Yu Gothic HW", monospace;
+  text-autospace: no-autospace;
+  text-spacing-trim: space-all;
+}
+```
 
 ## サンプルページ
 
