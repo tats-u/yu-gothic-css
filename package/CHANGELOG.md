@@ -1,5 +1,11 @@
 # yu-gothic-css
 
+## 2.1.0
+
+### Minor Changes
+
+- [`68f9c06`](https://github.com/tats-u/yu-gothic-css/commit/68f9c068069bc266ba31c639ff8ebe6285f7de1a) Thanks [@tats-u](https://github.com/tats-u)! - Add new virtual fonts "Yu Gothic Mono" and "Yu Gothic HW".
+
 ## 2.0.0
 
 ### Major Changes
